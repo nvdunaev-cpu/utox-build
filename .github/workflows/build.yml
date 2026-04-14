@@ -1,0 +1,26 @@
+name: Build uTox for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Build uTox
+      run: |
+        mkdir build
+        cd build
+        cmake .. -A x64 -DCMAKE_BUILD_TYPE=Release
+        cmake --build . --config Release --target utox
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: uTox-Windows-x86_64
+        path: build/Release/utox.exe
